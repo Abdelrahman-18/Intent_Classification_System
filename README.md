@@ -106,6 +106,10 @@ Final evaluation is performed on a held-out test dataset using:
 - Precision & Recall
 - Confusion Matrix
 
+<p align="center">
+  <img width="665" height="432" alt="Image" src="https://github.com/user-attachments/assets/6d6df6e7-65bc-41df-963a-e1e84c186a0b" />
+</p>
+
 ### Example Results
 
 - Test Accuracy: **98.86%**

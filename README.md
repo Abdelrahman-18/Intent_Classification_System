@@ -1,19 +1,20 @@
-# 🧠 Intent Classification System
+# 🧠 SNIPS Intent Classification System
 
 ## 📌 Project Overview
 
-Intent classification is a critical Natural Language Processing (NLP) task used in intelligent conversational systems and chatbots.  
-Before passing a user query to a response-generation model, it is important to first identify the user's intent to ensure the system produces accurate, relevant, and context-aware responses.
+Intent classification is a fundamental task in Natural Language Processing (NLP) and conversational AI systems.  
+Before passing a user message to a chatbot or language model, it is important to first classify the user's intent to ensure the response system understands the goal of the request and generates accurate, context-aware replies.
 
-This project focuses on building an intent classification system capable of understanding and categorizing user inputs into predefined intents using Machine Learning and NLP techniques.
+This project builds an intelligent intent classification system using the **SNIPS dataset** and Machine Learning techniques to recognize user intents from natural language queries.
 
 The system:
 
-- Processes raw user text inputs
-- Cleans and preprocesses textual data
-- Extracts meaningful NLP features
-- Trains and evaluates multiple classification models
-- Predicts user intent with high accuracy
+- Processes raw user text input
+- Applies NLP preprocessing techniques
+- Converts text into TF-IDF numerical representations
+- Trains a multiclass classification model
+- Predicts user intent in real time
+- Deploys the model through an interactive Gradio interface
 - Achieves **98.86% classification accuracy**
 
 ---
@@ -22,106 +23,112 @@ The system:
 
 | Step | Description |
 |------|-------------|
-| 0 | Configuration → Define dataset paths and preprocessing settings |
-| 1 | Data Loading → Load and inspect intent dataset |
-| 2 | Text Preprocessing → Cleaning, tokenization, and normalization |
-| 3 | Feature Extraction → Convert text into numerical vectors |
-| 4 | Dataset Split → Train / Validation / Test preparation |
-| 5 | Model Training → Train intent classification models |
-| 6 | Hyperparameter Tuning → Optimize model performance |
-| 7 | Evaluation → Accuracy, classification report, and confusion matrix |
-| 8 | Prediction System → Real-time intent prediction pipeline |
+| 0 | Configuration → Define dataset paths and intent categories |
+| 1 | Data Loading → Load and organize SNIPS dataset |
+| 2 | Data Analysis → Visualize intent distribution and sentence lengths |
+| 3 | Text Preprocessing → Cleaning, stopword removal, and lemmatization |
+| 4 | Feature Extraction → TF-IDF vectorization with n-grams |
+| 5 | Model Training → Multiclass Logistic Regression training |
+| 6 | Evaluation → Accuracy, classification report, and confusion matrix |
+| 7 | Model Saving → Export trained model and vectorizer |
+| 8 | Web Deployment → Interactive Gradio prediction interface |
 
 ---
 
 ## 🧠 NLP Processing Pipeline
 
-The project applies several Natural Language Processing techniques to improve classification performance.
+The project applies several Natural Language Processing techniques to improve text understanding and classification performance.
 
 ### Text Preprocessing
 
 The preprocessing stage includes:
 
 - Lowercasing text
-- Removing punctuation
-- Tokenization
-- Stopword removal
-- Text normalization
+- Removing punctuation and special characters
+- Stopword removal using NLTK
+- Word lemmatization using WordNetLemmatizer
 
-### Feature Extraction
-
-Text is transformed into machine-readable numerical vectors using NLP vectorization techniques such as:
-
-- TF-IDF Vectorization
-- Bag-of-Words Representation
-
-These representations help the model identify patterns and semantic relationships between user queries.
+These steps help normalize textual input and reduce noise before feature extraction.
 
 ---
 
-## 🤖 Intent Classification Models
+## 🔍 Feature Extraction
 
-The project evaluates multiple Machine Learning models for intent classification, including:
+The project uses **TF-IDF (Term Frequency–Inverse Document Frequency)** vectorization to convert text into numerical feature vectors.
 
-- Logistic Regression
-- Naive Bayes
-- Support Vector Machine (SVM)
-- Random Forest
-- Decision Tree
-- K-Nearest Neighbors (KNN)
+### TF-IDF Configuration
 
-Models are compared based on validation accuracy and overall classification performance.
+- Unigrams + Bigrams (`ngram_range=(1,2)`)
+- Maximum Features: `10,000`
+- Sublinear TF Scaling enabled
+
+This helps the model capture both individual words and phrase-level patterns within user queries.
 
 ---
 
-## 🔧 Hyperparameter Tuning
+## 🤖 Model Used
 
-Model optimization is performed using:
+The final classification model is:
 
-- Grid Search
-- Manual Hyperparameter Tuning
+### Logistic Regression (Multinomial)
 
-### Example Tuned Parameters
+Configured with:
 
-- Regularization strength
-- Kernel selection for SVM
-- Number of estimators
-- Maximum tree depth
+- `solver = lbfgs`
+- `max_iter = 1000`
+- `C = 5`
+- `multi_class = multinomial`
 
-The best-performing configuration is selected based on validation accuracy.
+The model was selected due to its strong performance on sparse NLP feature spaces generated from TF-IDF vectors.
+
+---
+
+## 🎯 Supported Intents
+
+The classifier predicts the following intents from the SNIPS dataset:
+
+- AddToPlaylist
+- BookRestaurant
+- GetWeather
+- PlayMusic
+- RateBook
+- SearchCreativeWork
+- SearchScreeningEvent
 
 ---
 
 ## 📊 Evaluation
 
-Final evaluation is performed on a held-out test set using:
+Final evaluation is performed on a held-out test dataset using:
 
 - Accuracy
-- Precision
-- Recall
-- F1-Score
+- Classification Report
+- Precision & Recall
 - Confusion Matrix
 
 ### Example Results
 
-- Intent Classification Accuracy: **98.86%**
-- Strong class separation with minimal prediction errors
-- Reliable intent detection across multiple categories
+- Test Accuracy: **98.86%**
+- Strong intent separation across all categories
+- Minimal confusion between similar intents
 
-The high accuracy demonstrates the importance of intent classification as a preprocessing step before generating responses in conversational AI systems.
+The high accuracy demonstrates the effectiveness of combining TF-IDF vectorization with Logistic Regression for intent classification tasks.
 
 ---
 
-## 🌐 Real-Time Prediction System
+## 🌐 Web Deployment
 
-The project includes a real-time prediction pipeline capable of:
+The trained model is deployed using **Gradio** for interactive real-time predictions.
 
-- Receiving user text input
-- Automatically preprocessing text
-- Predicting the most likely intent
-- Returning the classified intent instantly
+### Web App Features
 
-This creates a foundational component for intelligent chatbots, virtual assistants, and conversational AI systems.
+- Enter a user message
+- Automatic preprocessing
+- Real-time intent prediction
+- Confidence score display
+- Browser-based interactive interface
+
+This allows the classifier to function as a practical frontend component for chatbots and conversational AI systems.
 
 ---
 
@@ -140,8 +147,9 @@ This creates a foundational component for intelligent chatbots, virtual assistan
 ```bash
 .
 ├── intent_classifier.ipynb
+├── intent_classifier.pkl
+├── vectorizer.pkl
 ├── dataset/
-├── saved_models/
 ├── requirements.txt
 └── README.md
 ```
@@ -173,29 +181,22 @@ Run the notebook:
 jupyter notebook intent_classifier.ipynb
 ```
 
+Launch the Gradio interface:
+
+```bash
+python app.py
+```
+
 ---
 
 ## 📈 Technologies Used
 
 - Python
 - Scikit-learn
+- NLTK
 - Pandas
 - NumPy
-- NLTK
 - Matplotlib
 - Seaborn
+- Gradio
 
----
-
-## 👨‍💻 Author
-
-**Abdelrahman Mohamed**
-
-- GitHub: https://github.com/YOUR_USERNAME
-- LinkedIn: https://linkedin.com/in/YOUR_LINKEDIN
-
----
-
-## ⭐ Support
-
-If you like this project, consider giving it a ⭐ on GitHub.

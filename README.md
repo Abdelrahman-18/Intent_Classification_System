@@ -134,10 +134,9 @@ This allows the classifier to function as a practical frontend component for cha
 
 ## 🖼️ Project Preview
 
-<!-- Add project screenshots here -->
 
 <p align="center">
-  ADD IMAGE HERE
+  <img width="1862" height="987" alt="Image" src="https://github.com/user-attachments/assets/bbc6ec48-1794-4aba-a7b6-30f296e073b0" />
 </p>
 
 ---
